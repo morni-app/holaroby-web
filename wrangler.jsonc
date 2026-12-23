@@ -6,10 +6,10 @@
   "compatibility_date": "2026-07-25",
   "workers_dev": true,
   // Al publicar, esta lista reemplaza los dominios del proyecto en Cloudflare:
-  // el que se quite de aquí deja de abrir.
+  // el que se quite de aquí deja de abrir. www.morni.mx no va: ya redirige
+  // a morni.mx desde Cloudflare.
   "routes": [
     { "pattern": "morni.mx", "custom_domain": true },
-    { "pattern": "www.morni.mx", "custom_domain": true },
     { "pattern": "holaroby.com", "custom_domain": true }
   ],
   "assets": {
