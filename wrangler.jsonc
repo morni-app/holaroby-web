@@ -1,9 +1,21 @@
 {
-  // Sitio estático de Morni — no hay código de Worker, solo archivos.
-  // Cloudflare sirve directamente lo que esté en ./public
+  // Sitio de Morni: archivos estáticos en ./public.
+  // src/index.js solo redirige el dominio anterior, holaroby.com.
   "name": "holaroby-web",
+  "main": "src/index.js",
   "compatibility_date": "2026-07-25",
+  "workers_dev": true,
+  // Al publicar, esta lista reemplaza los dominios del proyecto en Cloudflare:
+  // el que se quite de aquí deja de abrir.
+  "routes": [
+    { "pattern": "morni.mx", "custom_domain": true },
+    { "pattern": "www.morni.mx", "custom_domain": true },
+    { "pattern": "holaroby.com", "custom_domain": true }
+  ],
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Sin esto, los archivos se sirven antes de llegar a la redirección.
+    "run_worker_first": true
   }
 }
