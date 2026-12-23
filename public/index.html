@@ -18,671 +18,267 @@
 <link rel="preload" href="/fonts/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-  @font-face{
-    font-family:'Momo Trust Display';src:url('/fonts/MomoTrustDisplay-Regular.woff2') format('woff2');
-    font-weight:400 800;font-style:normal;font-display:swap;
-  }
-  @font-face{
-    font-family:'Roboto';src:url('/fonts/Roboto-Regular.woff2') format('woff2');
-    font-weight:400;font-style:normal;font-display:swap;
-  }
-  @font-face{
-    font-family:'Roboto';src:url('/fonts/Roboto-Medium.woff2') format('woff2');
-    font-weight:500;font-style:normal;font-display:swap;
-  }
-  @font-face{
-    font-family:'Roboto';src:url('/fonts/Roboto-Bold.woff2') format('woff2');
-    font-weight:600 800;font-style:normal;font-display:swap;
-  }
+  @font-face{font-family:'Momo Trust Display';src:url('/fonts/MomoTrustDisplay-Regular.woff2') format('woff2');font-weight:400 800;font-display:swap}
+  @font-face{font-family:'Roboto';src:url('/fonts/Roboto-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Roboto';src:url('/fonts/Roboto-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'Roboto';src:url('/fonts/Roboto-Bold.woff2') format('woff2');font-weight:600 800;font-display:swap}
 
-  /* ---- Tokens — docs/DESIGN_SYSTEM.md sección 1, 2, 3, 4 ---- */
   :root{
-    --purple:      #7F7BB4;
-    --purple-dk:   #5F5A93;
-    --purple-lt:   #ECEBF6;
-    --yellow:      #F5E95A;
+    /* Colores del manual de marca */
+    --purple:    #7F7BB4;
+    --ink:       #201C3F;
+    --yellow:    #F5E95A;
+    --bg:        #F7F6F6;
+    --black:     #121214;
+    /* Variantes derivadas del morado (docs/DESIGN_SYSTEM.md, repo roby) */
+    --purple-dk: #5F5A93;
+    --purple-lt: #ECEBF6;
+    --body:      #3A3745;
 
-    --ink:         #121214;
-    --body:        #3A3745;
-    --muted:       #837F94;
-
-    --bg:          #F7F6F6;
-    --surface:     #FFFFFF;
-    --line:        #E7E5E8;
-
-    --danger:      #C4453D;
-    --danger-bg:   #FDF0EF;
-    --warn:        #C9860E;
-    --warn-bg:     #FFF7E9;
-
-    --radius-sm: 8px;
-    --radius:    12px;
-    --radius-lg: 16px;
-    --radius-full: 999px;
+    --despliegue:'Momo Trust Display','Roboto',sans-serif;
+    --margen:    max(5vw,20px);
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  html,body{height:100%}
-  body{
-    background:var(--bg);
-    color:var(--body);
-    font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  img,svg{display:block;max-width:100%}
-  a{color:inherit}
+  body{background:var(--bg);color:var(--body);font-family:'Roboto',system-ui,sans-serif}
+  svg,img{display:block}
+  ul,ol{list-style:none}
+  a:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+  .sobre-oscuro a:focus-visible{outline-color:#fff}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-  /* fade-in al entrar cada sección (sección 10: sin librería, solo esto) */
-  .fade{opacity:0;transform:translateY(10px);transition:opacity .5s ease, transform .5s ease}
-  .fade.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){
-    .fade{opacity:1;transform:none;transition:none}
+  section{padding:clamp(72px,9vw,120px) var(--margen)}
+  .ancho{max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+  h2{
+    font-family:var(--despliegue);font-weight:400;color:var(--ink);
+    font-size:clamp(34px,4.6vw,60px);line-height:1.08;text-wrap:balance;
   }
 
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-
-  /* ---- Botones (sección 5) ---- */
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:44px;padding:0 24px;border-radius:var(--radius-full);
-    font-family:inherit;font-size:15px;font-weight:600;
-    cursor:pointer;border:1px solid transparent;text-decoration:none;
-    transition:transform .15s ease, opacity .15s ease, background .15s ease;
+    display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;
+    font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap;
   }
-  .btn:active{transform:scale(.97)}
-  .btn-primario-amarillo{background:var(--yellow);color:var(--ink)}
-  .btn-primario-amarillo:hover{opacity:.92}
-  .btn-primario-morado{background:var(--purple);color:#fff}
-  .btn-primario-morado:hover{background:var(--purple-dk)}
+  .btn:hover{opacity:.88}
+  .btn-tinta{background:var(--ink);color:#fff}
+  .btn-amarillo{background:var(--yellow);color:var(--ink)}
 
-  .link-secundario{
-    font-size:15px;font-weight:600;color:inherit;text-decoration:underline;
-    text-underline-offset:4px;text-decoration-thickness:1.5px;
+  /* ---- Portada: el personaje llena la pantalla y el saludo va en su cara ---- */
+  .portada{position:relative;overflow:hidden;background:var(--purple);min-height:800px}
+  .portada-morni{
+    /* En celular se recorta a los lados; el top baja para no chocar con el menú. */
+    position:absolute;left:50%;top:calc(100px - 7.8vw);transform:translateX(-50%);
+    width:clamp(900px,92vw,1280px);height:auto;
   }
+  .menu{
+    position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+    gap:8px 24px;padding:24px var(--margen) 16px;
+  }
+  .menu a{color:#fff;text-decoration:none}
+  .marca{display:flex;align-items:center;gap:10px;font-family:var(--despliegue);font-size:26px}
+  .marca svg{width:38px;height:38px}
+  .menu-enlaces{display:flex;align-items:center;gap:24px}
+  .menu-enlaces a{display:inline-flex;align-items:center;min-height:44px;font-size:19px;font-weight:700}
+  .menu-enlaces .btn{font-size:17px}
+  /* En celular no caben los dos enlaces junto a la marca; Entrar es el que importa. */
+  @media (max-width:480px){.menu-enlaces a:not(.btn){display:none}}
+  .saludo{
+    position:relative;margin:158px auto 0;max-width:min(640px,88vw);
+    display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;color:var(--ink);
+  }
+  .saludo h1{font-family:var(--despliegue);font-weight:400;font-size:clamp(48px,7.4vw,100px);line-height:1;letter-spacing:-.02em}
+  .saludo p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:540px;text-wrap:balance}
 
-  /* ================= HERO ================= */
-  .hero{
-    position:relative;
-    overflow:hidden;
-    background:var(--purple);
-    color:#fff;
-    min-height:88vh;
-    display:flex;
-    flex-direction:column;
-  }
-  .hero-circulo{
-    position:absolute;
-    top:-90px; right:-90px;
-    width:280px;height:280px;
-    border-radius:50%;
-    background:rgba(255,255,255,.07);
-    pointer-events:none;
-  }
+  /* ---- Conversación ---- */
+  .conversacion{background:var(--ink)}
+  .conversacion .ancho{max-width:980px;gap:56px}
+  .conversacion h2{color:#fff;max-width:760px}
+  .chat{display:flex;flex-direction:column;gap:22px;font-size:clamp(18px,2vw,26px);line-height:1.4}
+  .globo{padding:.75em 1.05em}
+  .globo-usuario{align-self:flex-end;max-width:80%;border-radius:1.2em 1.2em .3em 1.2em;background:var(--purple);color:var(--black)}
+  .respuesta{align-self:flex-start;max-width:92%;display:flex;align-items:flex-end;gap:10px}
+  .globo-morni{border-radius:1.2em 1.2em 1.2em .3em;background:#fff;color:var(--ink)}
+  .morni-chat{width:56px;height:56px;flex:none}
 
-  .topbar{
-    position:relative;
-    display:flex;align-items:center;
-    gap:28px;
-    width:100%;
-    padding:24px;
-  }
-  .topbar-brand{display:flex;align-items:center;gap:9px;flex-shrink:0;margin-right:auto}
-  .topbar-brand span{font-family:'Momo Trust Display','Roboto',sans-serif;font-size:18px;font-weight:400}
-  .topbar-nav{display:none;align-items:center;gap:32px}
-  .topbar-nav a{font-size:14.5px;color:#fff;text-decoration:none;white-space:nowrap}
-  .topbar-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-  @media (min-width:860px){
-    .topbar-nav{display:flex}
-  }
+  /* ---- Lo que ves apenas entras ---- */
+  .entras h2{max-width:820px}
+  .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:32px}
+  .cifra{border-top:4px solid var(--ink);padding-top:18px}
+  .cifra strong{display:block;font-family:var(--despliegue);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1.05;color:var(--ink)}
+  .cifra span{display:block;margin-top:8px;font-size:18px}
+  .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .tarjeta{background:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px}
+  .tarjeta h3{font-size:20px;color:var(--ink)}
+  .avisos{display:flex;flex-direction:column;gap:22px}
+  .avisos li{display:flex;align-items:center;gap:14px;font-size:18px;line-height:1.4}
+  .morni-aviso{width:32px;height:32px;flex:none}
+  .gasto{display:flex;flex-direction:column;gap:8px}
+  .gasto-fila{display:flex;justify-content:space-between;font-size:17px;font-variant-numeric:tabular-nums}
+  .riel{height:14px;border-radius:99px;background:var(--purple-lt)}
+  .barra{height:14px;border-radius:99px;background:var(--purple)}
 
-  .hero-contenido{
-    position:relative;
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    width:100%;
-    padding:40px 24px 64px;
-  }
-  .hero-isotipo-wrap{
-    display:flex;justify-content:center;
-    margin-bottom:8px;
-  }
-  .hero-texto{max-width:720px}
-  .hero-texto h1{
-    font-family:'Momo Trust Display','Roboto',sans-serif;
-    font-size:34px;
-    font-weight:400;
-    letter-spacing:-.02em;
-    line-height:1.08;
-    margin-bottom:20px;
-  }
-  .hero-texto h1 .amarillo{color:var(--yellow)}
-  .hero-texto p{
-    font-size:17px;
-    line-height:1.6;
-    color:#fff;
-    max-width:520px;
-    margin-bottom:32px;
-  }
-  .hero-ctas{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-  .hero-ctas .link-secundario{color:#fff}
+  /* ---- Conectores ---- */
+  .conectores{background:#fff;text-align:center}
+  .conectores .ancho{gap:40px}
+  .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px}
+  .logos li{display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 8px;font-size:15px;font-weight:500;color:var(--black)}
+  .logo{height:34px;display:flex;align-items:center}
+  .logo img{width:auto;max-width:90px}
+  .conectores p{font-size:18px}
 
-  @media (min-width:860px){
-    .hero-contenido{
-      flex-direction:row;
-      align-items:center;
-      justify-content:space-between;
-      gap:40px;
-      padding:64px 24px;
-    }
-    .hero-isotipo-wrap{
-      margin-bottom:0;
-      order:2;
-      flex-shrink:0;
-    }
-    .hero-texto{order:1}
-    .hero-texto h1{font-size:56px}
-  }
+  /* ---- Pasos ---- */
+  .pasos{background:var(--yellow)}
+  .pasos .ancho{gap:56px}
+  .pasos ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px;color:var(--ink)}
+  .paso-numero{display:block;font-family:var(--despliegue);font-size:96px;line-height:1;color:var(--purple-dk)}
+  .pasos h3{margin:16px 0 8px;font-size:24px;line-height:1.2}
+  .pasos p{font-size:18px;line-height:1.5}
 
-  /* ================= CONVERSACIONES ================= */
-  .conversaciones{
-    background:var(--bg);
-    padding:72px 0 88px;
+  /* ---- Cierre y pie ---- */
+  .cierre{background:var(--purple);overflow:hidden;padding-bottom:0;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+  .cierre h2{color:#fff}
+  .cierre-morni{height:250px;overflow:hidden;margin-top:16px}
+  .cierre-morni svg{width:340px;height:340px}
+  footer{
+    background:var(--ink);color:#fff;padding:28px var(--margen);font-size:15px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;
   }
-  .seccion-eyebrow{
-    font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--purple-dk);margin-bottom:10px;
-  }
-  .seccion-titulo{
-    font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--ink);
-    margin-bottom:48px;
-    max-width:560px;
-  }
-  @media (min-width:640px){
-    .seccion-titulo{font-size:30px}
-  }
-
-  .chat{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    max-width:640px;
-    margin:0 auto;
-  }
-  .msg{
-    display:flex;
-    gap:10px;
-    align-items:flex-end;
-    max-width:82%;
-  }
-  .msg-usuario{
-    align-self:flex-end;
-    flex-direction:row-reverse;
-  }
-  .msg-morni{
-    align-self:flex-start;
-  }
-  .burbuja{
-    padding:13px 18px;
-    font-size:15px;
-    line-height:1.5;
-    border-radius:var(--radius-lg);
-  }
-  .msg-usuario .burbuja{
-    background:var(--purple-lt);
-    color:var(--body);
-    border-bottom-right-radius:4px;
-  }
-  .msg-morni .burbuja{
-    background:var(--purple-dk); /* blanco sobre --purple no llega a 4.5:1 en texto chico */
-    color:#fff;
-    border-bottom-left-radius:4px;
-  }
-  .msg-morni .isotipo{flex-shrink:0;margin-bottom:4px}
-
-  @media (min-width:640px){
-    .msg{max-width:72%}
-    .burbuja{font-size:15.5px}
-  }
-
-  /* ================= ESTO LO VES APENAS ENTRAS ================= */
-  .mockups{
-    background:var(--bg);
-    padding:8px 0 88px;
-  }
-  .mockups-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:16px;
-  }
-  @media (min-width:860px){
-    .mockups-grid{grid-template-columns:repeat(3, 1fr)}
-  }
-  .mockup-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:22px;
-  }
-  .mockup-card-titulo{
-    font-size:13px;font-weight:700;color:var(--ink);
-    margin-bottom:18px;
-  }
-
-  /* -- tarjeta: Resumen del día -- */
-  .resumen-stats{display:flex;flex-direction:column;gap:16px}
-  .resumen-stat-label{
-    font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
-    color:var(--muted);margin-bottom:4px;
-  }
-  .resumen-stat-valor{font-size:20px;font-weight:700;color:var(--ink)}
-  .resumen-stat-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-
-  /* -- tarjeta: Alertas -- */
-  .alertas-lista{display:flex;flex-direction:column;gap:10px}
-  .alerta-item{
-    display:flex;gap:9px;align-items:flex-start;
-    font-size:13px;line-height:1.45;
-    padding:10px 12px;border-radius:var(--radius-sm);
-  }
-  .alerta-item strong{font-weight:700}
-  .alerta-icono{flex-shrink:0;line-height:1.45}
-  .alerta-danger{background:var(--danger-bg);color:var(--danger)}
-  .alerta-warn{background:var(--warn-bg);color:var(--warn)}
-  .alerta-neutro{background:var(--purple-lt);color:var(--purple-dk)}
-
-  /* -- tarjeta: Gastos por categoría -- */
-  .gastos-barras{display:flex;flex-direction:column;gap:14px}
-  .gastos-fila{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px}
-  .gastos-nombre{font-size:12.5px;color:var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gastos-riel{background:var(--bg);border-radius:6px;height:16px;display:block}
-  .gastos-barra{display:block;height:100%;border-radius:6px}
-  .gastos-monto{font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
-
-  .mockups-nota{
-    margin-top:28px;
-    font-size:13.5px;
-    color:var(--muted);
-    text-align:center;
-  }
-
-  /* ================= CON QUÉ ME CONECTO ================= */
-  .conectores{
-    background:var(--surface);
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-    padding:64px 0;
-  }
-  .conectores-grid{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:8px;
-  }
-  .conector-item{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    width:calc(33.333% - 6px);
-    padding:20px 8px;
-    border-radius:var(--radius);
-    font-size:12.5px;font-weight:600;
-    color:var(--muted);
-    text-align:center;
-  }
-  @media (min-width:640px){
-    .conector-item{width:130px}
-  }
-  .conector-item img{
-    height:26px;width:auto;
-    filter:grayscale(1);
-    opacity:.55;
-    transition:filter .15s ease, opacity .15s ease;
-  }
-  .conector-item:hover img{filter:none;opacity:1}
-  .conector-item span{transition:color .15s ease}
-  .conector-item:hover span{color:var(--ink)}
-  .conectores-nota{
-    margin-top:28px;
-    font-size:13.5px;
-    color:var(--muted);
-    text-align:center;
-  }
-
-  /* ================= CÓMO EMPEZAMOS ================= */
-  .pasos{
-    background:var(--bg);
-    padding:80px 0;
-  }
-  .pasos-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:16px;
-  }
-  @media (min-width:768px){
-    .pasos-grid{grid-template-columns:repeat(3, 1fr)}
-  }
-  .paso-card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:24px;
-  }
-  .paso-numero{
-    width:36px;height:36px;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--purple);
-    color:#fff;
-    border-radius:50%;
-    font-size:15px;font-weight:700;
-    margin-bottom:16px;
-  }
-  .paso-card h3{
-    font-size:17px;font-weight:600;color:var(--ink);
-    margin-bottom:8px;
-  }
-  .paso-card p{font-size:14.5px;line-height:1.55;color:var(--muted)}
-
-  /* ================= CIERRE ================= */
-  .cierre{
-    background:var(--ink);
-    color:#fff;
-    padding:96px 0;
-    text-align:center;
-  }
-  .cierre-isotipo{margin:0 auto 28px}
-  .cierre h2{
-    font-size:30px;font-weight:700;letter-spacing:-.02em;
-    margin-bottom:14px;
-  }
-  @media (min-width:640px){
-    .cierre h2{font-size:38px}
-  }
-  .cierre p{
-    font-size:16px;color:rgba(255,255,255,.72);
-    margin-bottom:32px;
-  }
-
-  /* ================= FOOTER ================= */
-  .footer{
-    background:var(--ink);
-    color:rgba(255,255,255,.55);
-    font-size:13px;
-    padding:56px 0 32px;
-  }
-  .footer-cols{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:32px;
-    margin-bottom:40px;
-  }
-  @media (min-width:640px){
-    .footer-cols{grid-template-columns:repeat(3, 1fr)}
-  }
-  .footer-col h4{
-    color:#fff;font-size:13px;font-weight:700;
-    letter-spacing:.04em;text-transform:uppercase;
-    margin-bottom:14px;
-  }
-  .footer-col a{
-    display:block;
-    color:rgba(255,255,255,.55);
-    text-decoration:none;
-    margin-bottom:10px;
-    transition:color .15s;
-  }
-  .footer-col a:hover{color:#fff}
-  .footer-base{
-    border-top:1px solid rgba(255,255,255,.12);
-    padding-top:24px;
-  }
+  footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+  footer a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .menu a:not(.btn):hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-circulo" aria-hidden="true"></div>
-  <div class="wrap topbar">
-    <div class="topbar-brand">
-      <!-- isotipo 24px, sonrisa en reposo (docs/DESIGN_SYSTEM.md sección 8) -->
-      <svg viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
-        <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
-        <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
-      </svg>
-      <span>Morni</span>
-    </div>
-    <nav class="topbar-nav">
+<!-- Isotipo oficial: no redibujar ni agregarle ojos (docs/DESIGN_SYSTEM.md sección 8, repo roby) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="morni" viewBox="0 0 96 96">
+    <path fill="#F5E95A" d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z"/>
+    <path fill="#7F7BB4" d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z"/>
+  </symbol>
+</svg>
+
+<header class="portada" id="inicio">
+  <svg class="portada-morni" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg>
+  <nav class="menu" aria-label="Principal">
+    <a class="marca" href="#inicio"><svg class="morni-marca" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg>Morni</a>
+    <div class="menu-enlaces">
       <a href="#que-hago">Qué hago</a>
-      <a href="https://app.morni.mx/login">Entrar</a>
-    </nav>
-    <a href="https://app.morni.mx/login" class="btn btn-primario-amarillo">Conocer a Morni</a>
-  </div>
-
-  <div class="wrap hero-contenido">
-    <div class="hero-isotipo-wrap">
-      <!-- isotipo 96px, sonrisa abierta (mood happy) -->
-      <svg viewBox="0 0 96 96" width="96" height="96" class="hero-isotipo" role="img" aria-label="Morni">
-        <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
-        <path d="M36.5 55 C40 62 44.5 65 48.7 65 C52.9 65 57.4 62 60.9 55" stroke="#7F7BB4" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-      </svg>
+      <a class="btn btn-tinta" href="https://app.morni.mx/login">Entrar</a>
     </div>
-
-    <div class="hero-texto">
-      <h1>Hola, soy <span class="amarillo">Morni</span>.</h1>
-      <p>Me conecto a los programas que tu negocio ya usa, entiendo tus números, y te aviso cuando algo necesita tu atención. Sin cambiar nada de lo que ya tienes.</p>
-      <div class="hero-ctas">
-        <a href="https://app.morni.mx/login" class="btn btn-primario-amarillo">Empezar</a>
-        <a href="#conversaciones" class="link-secundario">Ver cómo funciono</a>
-      </div>
-    </div>
+  </nav>
+  <div class="saludo">
+    <h1>Hola, soy Morni.</h1>
+    <p>Me conecto a los programas que tu negocio ya usa, entiendo tus números, y te aviso cuando algo necesita tu atención.</p>
+    <a class="btn btn-tinta" href="https://app.morni.mx/login">Empezar</a>
   </div>
 </header>
 
-<section class="conversaciones" id="conversaciones">
-  <div class="wrap">
-    <div class="fade">
-      <div class="seccion-eyebrow">Pregúntame</div>
-      <h2 class="seccion-titulo">Como si le preguntaras a alguien de tu equipo</h2>
-    </div>
-
-    <div class="chat fade">
-      <div class="msg msg-usuario">
-        <div class="burbuja">¿Cómo vamos este mes?</div>
-      </div>
-      <div class="msg msg-morni">
-        <svg class="isotipo" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
-          <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
-          <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
-        </svg>
-        <div class="burbuja">Vas 8% arriba del mes pasado. Lo único pendiente: Grupo Lerma lleva 42 días sin pagarte $28,600.</div>
-      </div>
-
-      <div class="msg msg-usuario">
-        <div class="burbuja">¿Quién falta hoy?</div>
-      </div>
-      <div class="msg msg-morni">
-        <svg class="isotipo" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
-          <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
-          <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
-        </svg>
-        <div class="burbuja">Ana está de vacaciones hasta el 2, y Diego ya lleva tres retardos esta semana.</div>
-      </div>
-
-      <div class="msg msg-usuario">
-        <div class="burbuja">Recuérdame el viernes revisar la nómina</div>
-      </div>
-      <div class="msg msg-morni">
-        <svg class="isotipo" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
-          <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
-          <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
-        </svg>
-        <div class="burbuja">Listo. Te aviso el viernes a las 9.</div>
-      </div>
+<main>
+<section class="conversacion">
+  <div class="ancho">
+    <h2>Pregúntame como si fuera alguien de tu equipo</h2>
+    <div class="chat">
+      <p class="globo globo-usuario">¿Cómo vamos este mes?</p>
+      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Vas 8% arriba del mes pasado. Lo único pendiente: Grupo Lerma lleva 42 días sin pagarte $28,600.</p></div>
+      <p class="globo globo-usuario">¿Quién falta hoy?</p>
+      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Ana está de vacaciones hasta el 2, y Diego ya lleva tres retardos esta semana.</p></div>
+      <p class="globo globo-usuario">Recuérdame el viernes revisar la nómina</p>
+      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Listo. Te aviso el viernes a las 9.</p></div>
     </div>
   </div>
 </section>
 
-<section class="mockups" id="que-veo">
-  <div class="wrap">
-    <div class="fade">
-      <div class="seccion-eyebrow">Sin que preguntes</div>
-      <h2 class="seccion-titulo">Esto lo ves apenas entras</h2>
+<section class="entras">
+  <div class="ancho">
+    <h2>Y sin que preguntes, esto lo ves apenas entras</h2>
+    <div class="cifras">
+      <div class="cifra"><strong>$152,341</strong><span>Caja disponible</span></div>
+      <div class="cifra"><strong>$42,000</strong><span>Próxima nómina en 2 días</span></div>
+      <div class="cifra"><strong>13</strong><span>Aprobaciones nuevas</span></div>
     </div>
-
-    <div class="mockups-grid fade">
-      <div class="mockup-card">
-        <div class="mockup-card-titulo">Resumen del día</div>
-        <div class="resumen-stats">
-          <div>
-            <div class="resumen-stat-label">Caja disponible</div>
-            <div class="resumen-stat-valor">$152,341</div>
-          </div>
-          <div>
-            <div class="resumen-stat-label">Próxima nómina</div>
-            <div class="resumen-stat-valor">2 días</div>
-            <div class="resumen-stat-sub">$42,000</div>
-          </div>
-          <div>
-            <div class="resumen-stat-label">Aprobaciones nuevas</div>
-            <div class="resumen-stat-valor">13</div>
-          </div>
-        </div>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3>Lo que necesita tu atención</h3>
+        <ul class="avisos">
+          <li><svg class="morni-aviso" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><span>Grupo Lerma lleva 42 días sin pagarte $28,600</span></li>
+          <li><svg class="morni-aviso" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><span>58% de tus gastos de agosto están sin categorizar</span></li>
+          <li><svg class="morni-aviso" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><span>13 aprobaciones nuevas esperando tu revisión</span></li>
+        </ul>
       </div>
-
-      <div class="mockup-card">
-        <div class="mockup-card-titulo">Alertas</div>
-        <div class="alertas-lista">
-          <div class="alerta-item alerta-danger">
-            <span class="alerta-icono">⚠</span>
-            <span>Grupo Lerma lleva 42 días sin pagarte <strong>$28,600</strong></span>
-          </div>
-          <div class="alerta-item alerta-warn">
-            <span class="alerta-icono">⚠</span>
-            <span>58% de tus gastos de agosto están sin categorizar</span>
-          </div>
-          <div class="alerta-item alerta-neutro">
-            <span class="alerta-icono">🔔</span>
-            <span>13 aprobaciones nuevas esperando tu revisión</span>
-          </div>
+      <div class="tarjeta">
+        <h3>En qué se va el dinero</h3>
+        <div class="gasto">
+          <div class="gasto-fila"><span>Nómina</span><strong>$227,908</strong></div>
+          <div class="riel"><div class="barra" style="width:100%"></div></div>
         </div>
-      </div>
-
-      <div class="mockup-card">
-        <div class="mockup-card-titulo">Gastos por categoría</div>
-        <div class="gastos-barras">
-          <div class="gastos-fila">
-            <span class="gastos-nombre">Nómina</span>
-            <span class="gastos-riel"><span class="gastos-barra" style="width:100%;background:var(--purple)"></span></span>
-            <span class="gastos-monto">$227,908</span>
-          </div>
-          <div class="gastos-fila">
-            <span class="gastos-nombre">Software</span>
-            <span class="gastos-riel"><span class="gastos-barra" style="width:18%;background:#4A9FE8"></span></span>
-            <span class="gastos-monto">$41,200</span>
-          </div>
-          <div class="gastos-fila">
-            <span class="gastos-nombre">Renta</span>
-            <span class="gastos-riel"><span class="gastos-barra" style="width:12%;background:#2BB8A6"></span></span>
-            <span class="gastos-monto">$28,400</span>
-          </div>
+        <div class="gasto">
+          <div class="gasto-fila"><span>Software</span><strong>$41,200</strong></div>
+          <div class="riel"><div class="barra" style="width:18%"></div></div>
+        </div>
+        <div class="gasto">
+          <div class="gasto-fila"><span>Renta</span><strong>$28,400</strong></div>
+          <div class="riel"><div class="barra" style="width:12%"></div></div>
         </div>
       </div>
     </div>
-
-    <p class="mockups-nota fade">Y sigo aprendiendo de tu negocio cada día — esto no es todo lo que veo.</p>
   </div>
 </section>
 
 <section class="conectores" id="que-hago">
-  <div class="wrap fade">
-    <div class="seccion-eyebrow" style="text-align:center">Sin cambiar nada</div>
-    <h2 class="seccion-titulo" style="text-align:center;margin:0 auto 40px;max-width:none">Me llevo bien con lo que ya usas</h2>
-    <div class="conectores-grid">
-      <div class="conector-item"><img src="/logos/slack.svg" alt="" width="28" height="28"><span>Slack</span></div>
-      <div class="conector-item"><img src="/logos/gmail.svg" alt="" width="28" height="28"><span>Gmail</span></div>
-      <div class="conector-item"><img src="/logos/googlecalendar.svg" alt="" width="28" height="28"><span>Google Calendar</span></div>
-      <div class="conector-item"><img src="/logos/savio.svg" alt="" width="22" height="26"><span>Savio</span></div>
-      <div class="conector-item"><img src="/logos/worky.png" alt="" width="56" height="18"><span>Worky</span></div>
-      <div class="conector-item"><img src="/logos/wansoft.svg" alt="" width="62" height="24"><span>Wansoft</span></div>
-      <div class="conector-item"><img src="/logos/parrot.png" alt="" width="26" height="26"><span>Parrot</span></div>
-    </div>
-    <p class="conectores-nota">¿Usas algo que no está aquí? Escríbeme y lo vemos.</p>
+  <div class="ancho">
+    <h2>Me llevo bien con lo que ya usas</h2>
+    <ul class="logos">
+      <li><span class="logo"><img src="/logos/slack.svg" alt="" style="height:30px"></span>Slack</li>
+      <li><span class="logo"><img src="/logos/gmail.svg" alt="" style="height:26px"></span>Gmail</li>
+      <li><span class="logo"><img src="/logos/googlecalendar.svg" alt="" style="height:30px"></span>Google Calendar</li>
+      <li><span class="logo"><img src="/logos/savio.svg" alt="" style="height:30px"></span>Savio</li>
+      <li><span class="logo"><img src="/logos/worky.png" alt="" style="height:22px"></span>Worky</li>
+      <li><span class="logo"><img src="/logos/wansoft.svg" alt="" style="height:28px"></span>Wansoft</li>
+      <li><span class="logo"><img src="/logos/parrot.png" alt="" style="height:32px"></span>Parrot</li>
+    </ul>
+    <p>¿Usas algo que no está aquí? Escríbeme y lo vemos.</p>
   </div>
 </section>
 
 <section class="pasos">
-  <div class="wrap">
-    <div class="fade">
-      <div class="seccion-eyebrow">Cómo empezamos</div>
-      <h2 class="seccion-titulo">Tres pasos, nada más</h2>
-    </div>
-    <div class="pasos-grid fade">
-      <div class="paso-card">
-        <div class="paso-numero">1</div>
+  <div class="ancho">
+    <h2>Tres pasos, nada más</h2>
+    <ol>
+      <li>
+        <span class="paso-numero" aria-hidden="true">1</span>
         <h3>Me presentas tus programas</h3>
         <p>Conectas los que ya usas. Toma unos minutos y no hay que instalar nada.</p>
-      </div>
-      <div class="paso-card">
-        <div class="paso-numero">2</div>
+      </li>
+      <li>
+        <span class="paso-numero" aria-hidden="true">2</span>
         <h3>Me pongo al día</h3>
         <p>Leo tu historial y aprendo cómo funciona tu negocio en particular.</p>
-      </div>
-      <div class="paso-card">
-        <div class="paso-numero">3</div>
+      </li>
+      <li>
+        <span class="paso-numero" aria-hidden="true">3</span>
         <h3>Ya me puedes preguntar</h3>
         <p>Desde el panel, cuando quieras y como quieras.</p>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="cierre">
-  <div class="wrap fade">
-    <div style="display:flex;justify-content:center">
-      <svg viewBox="0 0 96 96" width="46" height="46" class="cierre-isotipo" role="img" aria-label="Morni">
-        <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
-        <path d="M36.5 55 C40 62 44.5 65 48.7 65 C52.9 65 57.4 62 60.9 55" stroke="#7F7BB4" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-      </svg>
-    </div>
-    <h2 style="margin-bottom:32px">¿Nos conocemos?</h2>
-    <a href="https://app.morni.mx/login" class="btn btn-primario-amarillo">Empezar</a>
-  </div>
+<section class="cierre sobre-oscuro">
+  <h2>¿Nos conocemos?</h2>
+  <a class="btn btn-amarillo" href="https://app.morni.mx/login">Empezar</a>
+  <div class="cierre-morni"><svg class="morni-cierre" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg></div>
 </section>
+</main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>Morni</h4>
-        <a href="#que-hago">Qué hago</a>
-        <a href="mailto:hola@morni.mx">Contacto</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="/privacidad">Privacidad</a>
-        <a href="/terminos">Términos</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contacto</h4>
-        <a href="mailto:hola@morni.mx">hola@morni.mx</a>
-      </div>
-    </div>
-    <div class="footer-base">Morni · Monterrey, México · 2026</div>
-  </div>
+<footer class="sobre-oscuro">
+  <div>Morni · Monterrey, México · 2026</div>
+  <nav aria-label="Pie de página">
+    <a href="mailto:hola@morni.mx">hola@morni.mx</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="/terminos">Términos</a>
+  </nav>
 </footer>
-
-<script>
-  // Fade-in por sección al entrar en viewport — sin librería (sección 10).
-  var observador = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (entrada) {
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add('in');
-        observador.unobserve(entrada.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.fade').forEach(function (el) { observador.observe(el); });
-</script>
 
 </body>
 </html>
