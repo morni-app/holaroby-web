@@ -63,31 +63,39 @@
   .btn-tinta{background:var(--ink);color:#fff}
   .btn-amarillo{background:var(--yellow);color:var(--ink)}
 
-  /* ---- Portada: el personaje llena la pantalla y el saludo va en su cara ---- */
-  .portada{position:relative;overflow:hidden;background:var(--purple);min-height:800px}
-  .portada-morni{
-    /* En celular se recorta a los lados; el top baja para no chocar con el menú. */
-    position:absolute;left:50%;top:calc(100px - 7.8vw);transform:translateX(-50%);
-    width:clamp(900px,92vw,1280px);height:auto;
-  }
+  /* ---- Portada: el personaje va completo, de pie sobre la sección oscura ---- */
+  .portada{position:relative;background:var(--purple)}
+  .portada-morni{display:block;width:min(86vw,440px);height:auto;margin:8px auto 0}
   .menu{
     position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
     gap:8px 24px;padding:24px var(--margen) 16px;
   }
   .menu a{color:#fff;text-decoration:none}
-  .marca{display:flex;align-items:center;gap:10px;font-family:var(--despliegue);font-size:26px}
-  .marca svg{width:38px;height:38px}
+  .marca{display:flex;align-items:center;min-height:44px}
+  .marca svg{height:38px;width:auto;aspect-ratio:242.33/61.27}
   .menu-enlaces{display:flex;align-items:center;gap:24px}
   .menu-enlaces a{display:inline-flex;align-items:center;min-height:44px;font-size:19px;font-weight:700}
   .menu-enlaces .btn{font-size:17px}
   /* En celular no caben los dos enlaces junto a la marca; Entrar es el que importa. */
   @media (max-width:480px){.menu-enlaces a:not(.btn){display:none}}
   .saludo{
-    position:relative;margin:158px auto 0;max-width:min(640px,88vw);
-    display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;color:var(--ink);
+    background:var(--ink);color:#fff;padding:48px var(--margen) 0;
+    display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;
   }
-  .saludo h1{font-family:var(--despliegue);font-weight:400;font-size:clamp(48px,7.4vw,100px);line-height:1;letter-spacing:-.02em}
-  .saludo p{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:540px;text-wrap:balance}
+  .saludo h1{font-family:var(--despliegue);font-weight:400;font-size:clamp(42px,12vw,64px);line-height:1;letter-spacing:-.02em}
+  .saludo p{font-size:18px;line-height:1.45;max-width:480px;text-wrap:balance}
+  .saludo .btn{background:var(--yellow);color:var(--ink)}
+
+  /* Con espacio suficiente, el saludo va en la cara del personaje. */
+  @media (min-width:960px){
+    .portada{overflow:hidden}
+    .menu{position:absolute;inset:0 0 auto;z-index:1}
+    .portada-morni{width:min(92vw,980px);margin:0 auto;padding-top:28px}
+    .saludo{position:absolute;left:0;right:0;top:calc(28px + min(92vw,980px)*.215);background:none;color:var(--ink);padding:0;gap:20px}
+    .saludo h1{font-size:min(7.2vw,78px)}
+    .saludo p{font-size:20px}
+    .saludo .btn{background:var(--ink);color:#fff}
+  }
 
   /* ---- Conversación ---- */
   .conversacion{background:var(--ink)}
@@ -135,10 +143,9 @@
   .pasos p{font-size:18px;line-height:1.5}
 
   /* ---- Cierre y pie ---- */
-  .cierre{background:var(--purple);overflow:hidden;padding-bottom:0;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
+  .cierre{background:var(--purple);padding-bottom:64px;display:flex;flex-direction:column;align-items:center;gap:32px;text-align:center}
   .cierre h2{color:#fff}
-  .cierre-morni{height:250px;overflow:hidden;margin-top:16px}
-  .cierre-morni svg{width:340px;height:340px}
+  .cierre-morni{width:240px;height:auto;margin-top:16px}
   footer{
     background:var(--ink);color:#fff;padding:28px var(--margen);font-size:15px;
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;
@@ -150,27 +157,31 @@
 </head>
 <body>
 
-<!-- Isotipo oficial: no redibujar ni agregarle ojos (docs/DESIGN_SYSTEM.md sección 8, repo roby) -->
+<!-- Vectores del manual de marca. No redibujar, recortar ni rotar.
+     La boca es un hueco: siempre toma el color del fondo. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="morni" viewBox="0 0 96 96">
-    <path fill="#F5E95A" d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z"/>
-    <path fill="#7F7BB4" d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z"/>
+  <symbol id="morni" viewBox="0 0 106.0 111.09">
+    <path fill="#F5E95A" d="M 53.84 74.14 C 48.57 74.14 43.3 72.13 39.28 68.12 L 42.55 64.85 C 48.77 71.08 58.9 71.08 65.13 64.85 L 68.4 68.12 C 64.38 72.13 59.11 74.14 53.84 74.14 M 78.31 85.27 L 95.87 81.57 L 93.97 63.73 L 106 50.42 L 93.97 37.1 L 95.88 19.26 L 78.31 15.57 L 69.38 0 L 53 7.35 L 36.62 0 L 27.68 15.56 L 10.12 19.26 L 12.02 37.1 L 0 50.42 L 12.02 63.73 L 10.12 81.57 L 27.68 85.27 L 31.73 92.32 L 31.73 102.22 L 19.85 111.05 L 44.15 111.09 L 44.15 97.46 L 53 93.49 L 62.92 97.94 L 62.92 111.05 L 89.2 111.05 L 75.33 102.96 L 75.33 90.46 Z"/>
+  </symbol>
+  <symbol id="logotipo" viewBox="0 0 242.33 61.27">
+    <path fill="currentColor" d="M 0 60.36 L 0 39.78 C 0 36.79 0.61 34.17 1.85 31.91 C 3.08 29.65 4.78 27.88 6.96 26.58 C 9.14 25.29 11.64 24.65 14.47 24.65 C 17.01 24.65 19.35 25.17 21.49 26.22 C 23.63 27.27 25.36 28.72 26.69 30.58 C 28.07 28.72 29.81 27.27 31.93 26.22 C 34.05 25.17 36.36 24.65 38.86 24.65 C 41.69 24.65 44.17 25.29 46.31 26.58 C 48.44 27.88 50.12 29.65 51.33 31.91 C 52.54 34.17 53.15 36.79 53.15 39.78 L 53.15 60.36 L 43.28 60.36 L 43.28 39.78 C 43.28 37.92 42.75 36.41 41.71 35.24 C 40.66 34.07 39.24 33.48 37.47 33.48 C 35.73 33.48 34.31 34.07 33.2 35.24 C 32.09 36.41 31.54 37.92 31.54 39.78 L 31.54 60.36 L 21.73 60.36 L 21.73 39.78 C 21.73 37.92 21.18 36.41 20.07 35.24 C 18.96 34.07 17.51 33.48 15.74 33.48 C 14 33.48 12.58 34.07 11.47 35.24 C 10.36 36.41 9.81 37.92 9.81 39.78 L 9.81 60.36 Z M 75.79 52.79 C 78.04 52.79 79.89 51.91 81.32 50.13 C 82.76 48.35 83.47 46.05 83.47 43.23 C 83.47 40.32 82.76 37.96 81.32 36.15 C 79.89 34.33 78.04 33.42 75.79 33.42 C 73.52 33.42 71.68 34.33 70.25 36.15 C 68.81 37.96 68.1 40.32 68.1 43.23 C 68.1 46.05 68.81 48.35 70.25 50.13 C 71.68 51.91 73.52 52.79 75.79 52.79 M 75.79 61.27 C 72.35 61.27 69.31 60.5 66.64 58.97 C 63.98 57.43 61.89 55.3 60.38 52.58 C 58.87 49.86 58.11 46.74 58.11 43.23 C 58.11 39.64 58.87 36.47 60.38 33.73 C 61.89 30.98 63.98 28.83 66.64 27.28 C 69.31 25.73 72.35 24.95 75.79 24.95 C 79.26 24.95 82.31 25.73 84.96 27.28 C 87.6 28.83 89.68 30.98 91.19 33.73 C 92.7 36.47 93.46 39.64 93.46 43.23 C 93.46 46.74 92.7 49.86 91.19 52.58 C 89.68 55.3 87.6 57.43 84.96 58.97 C 82.31 60.5 79.26 61.27 75.79 61.27 M 98.42 60.36 L 98.42 40.38 C 98.42 35.42 99.77 31.61 102.45 28.94 C 105.13 26.28 108.98 24.95 113.98 24.95 C 114.5 24.95 115.33 24.98 116.46 25.04 C 117.59 25.1 118.72 25.25 119.85 25.49 L 119.85 33.91 C 119.09 33.79 118.36 33.68 117.67 33.57 C 116.99 33.47 116.22 33.42 115.37 33.42 C 114.12 33.42 112.95 33.6 111.86 33.97 C 110.77 34.33 109.89 35.02 109.23 36.03 C 108.56 37.04 108.23 38.51 108.23 40.44 L 108.23 60.36 Z M 124.33 60.36 L 124.33 40.08 C 124.33 36.97 124.97 34.29 126.24 32.03 C 127.51 29.77 129.31 28.03 131.66 26.79 C 134 25.56 136.76 24.95 139.95 24.95 C 143.14 24.95 145.9 25.56 148.24 26.79 C 150.58 28.03 152.39 29.77 153.66 32.03 C 154.93 34.29 155.57 36.97 155.57 40.08 L 155.57 60.36 L 145.76 60.36 L 145.76 40.2 C 145.76 38.02 145.22 36.35 144.16 35.18 C 143.09 34.01 141.68 33.42 139.95 33.42 C 138.25 33.42 136.86 34.01 135.77 35.18 C 134.68 36.35 134.14 38.02 134.14 40.2 L 134.14 60.36 Z M 161.86 25.86 L 171.67 25.86 L 171.67 60.36 L 161.86 60.36 Z M 166.76 22.1 C 165.19 22.1 163.87 21.64 162.8 20.71 C 161.73 19.78 161.19 18.57 161.19 17.08 C 161.19 15.63 161.73 14.44 162.8 13.51 C 163.87 12.58 165.19 12.12 166.76 12.12 C 168.3 12.12 169.6 12.58 170.67 13.51 C 171.74 14.44 172.27 15.63 172.27 17.08 C 172.27 18.57 171.74 19.78 170.67 20.71 C 169.6 21.64 168.3 22.1 166.76 22.1"/>
+    <path fill="#F5E95A" d="M 214.01 40.25 C 211.15 40.25 208.29 39.17 206.11 36.99 L 207.88 35.21 C 211.26 38.59 216.76 38.59 220.14 35.21 L 221.91 36.99 C 219.74 39.17 216.87 40.25 214.01 40.25 M 227.3 46.3 L 236.84 44.29 L 235.8 34.6 L 242.33 27.37 L 235.8 20.15 L 236.84 10.46 L 227.3 8.45 L 222.45 0 L 213.55 3.99 L 204.66 0 L 199.81 8.45 L 190.27 10.46 L 191.31 20.15 L 184.78 27.37 L 191.31 34.6 L 190.27 44.29 L 199.81 46.3 L 202.01 50.13 L 202.01 55.5 L 195.56 60.3 L 208.75 60.32 L 208.75 52.92 L 213.55 50.76 L 218.94 53.18 L 218.94 60.3 L 233.21 60.3 L 225.68 55.9 L 225.68 49.11 Z"/>
   </symbol>
 </svg>
 
 <header class="portada" id="inicio">
-  <svg class="portada-morni" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg>
   <nav class="menu" aria-label="Principal">
-    <a class="marca" href="#inicio"><svg class="morni-marca" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg>Morni</a>
+    <a class="marca" href="#inicio" aria-label="Morni"><svg viewBox="0 0 242.33 61.27" aria-hidden="true"><use href="#logotipo"/></svg></a>
     <div class="menu-enlaces">
       <a href="#que-hago">Qué hago</a>
       <a class="btn btn-tinta" href="https://app.morni.mx/login">Entrar</a>
     </div>
   </nav>
+  <svg class="portada-morni" viewBox="0 0 106.0 111.09" aria-hidden="true"><use href="#morni"/></svg>
   <div class="saludo">
     <h1>Hola, soy Morni.</h1>
     <p>Me conecto a los programas que tu negocio ya usa, entiendo tus números, y te aviso cuando algo necesita tu atención.</p>
-    <a class="btn btn-tinta" href="https://app.morni.mx/login">Empezar</a>
+    <a class="btn" href="https://app.morni.mx/login">Empezar</a>
   </div>
 </header>
 
@@ -180,11 +191,11 @@
     <h2>Pregúntame como si fuera alguien de tu equipo</h2>
     <div class="chat">
       <p class="globo globo-usuario">¿Cómo vamos este mes?</p>
-      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Vas 8% arriba del mes pasado. Lo único pendiente: Grupo Lerma lleva 42 días sin pagarte $28,600.</p></div>
+      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 106.0 111.09" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Vas 8% arriba del mes pasado. Lo único pendiente: Grupo Lerma lleva 42 días sin pagarte $28,600.</p></div>
       <p class="globo globo-usuario">¿Quién falta hoy?</p>
-      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Ana está de vacaciones hasta el 2, y Diego ya lleva tres retardos esta semana.</p></div>
+      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 106.0 111.09" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Ana está de vacaciones hasta el 2, y Diego ya lleva tres retardos esta semana.</p></div>
       <p class="globo globo-usuario">Recuérdame el viernes revisar la nómina</p>
-      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Listo. Te aviso el viernes a las 9.</p></div>
+      <div class="respuesta"><svg class="morni-chat" viewBox="0 0 106.0 111.09" aria-hidden="true"><use href="#morni"/></svg><p class="globo globo-morni">Listo. Te aviso el viernes a las 9.</p></div>
     </div>
   </div>
 </section>
@@ -201,9 +212,9 @@
       <div class="tarjeta">
         <h3>Lo que necesita tu atención</h3>
         <ul class="avisos">
-          <li><svg class="morni-aviso" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><span>Grupo Lerma lleva 42 días sin pagarte $28,600</span></li>
-          <li><svg class="morni-aviso" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><span>58% de tus gastos de agosto están sin categorizar</span></li>
-          <li><svg class="morni-aviso" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg><span>13 aprobaciones nuevas esperando tu revisión</span></li>
+          <li><svg class="morni-aviso" viewBox="0 0 106.0 111.09" aria-hidden="true"><use href="#morni"/></svg><span>Grupo Lerma lleva 42 días sin pagarte $28,600</span></li>
+          <li><svg class="morni-aviso" viewBox="0 0 106.0 111.09" aria-hidden="true"><use href="#morni"/></svg><span>58% de tus gastos de agosto están sin categorizar</span></li>
+          <li><svg class="morni-aviso" viewBox="0 0 106.0 111.09" aria-hidden="true"><use href="#morni"/></svg><span>13 aprobaciones nuevas esperando tu revisión</span></li>
         </ul>
       </div>
       <div class="tarjeta">
@@ -267,7 +278,10 @@
 <section class="cierre sobre-oscuro">
   <h2>¿Nos conocemos?</h2>
   <a class="btn btn-amarillo" href="https://app.morni.mx/login">Empezar</a>
-  <div class="cierre-morni"><svg class="morni-cierre" viewBox="0 0 96 96" aria-hidden="true"><use href="#morni"/></svg></div>
+  <svg class="cierre-morni" viewBox="0 0 93.4 112.69" aria-hidden="true">
+    <path fill="#F5E95A" d="M 34.62 60.03 L 37.49 57.15 C 42.98 62.63 51.91 62.63 57.39 57.15 L 60.27 60.03 C 56.73 63.56 52.09 65.33 47.44 65.33 C 42.8 65.33 38.15 63.56 34.62 60.03 M 66.99 79.11 L 69.01 75.14 L 84.48 71.88 L 82.81 56.16 L 93.4 44.43 L 82.81 32.69 L 84.48 16.97 L 69.01 13.72 L 61.13 0 L 46.7 6.47 L 32.27 0 L 24.39 13.72 L 8.92 16.97 L 10.6 32.69 L 0 44.43 L 10.6 56.16 L 8.92 71.88 L 24.39 75.14 L 25.85 77.57 L 20.69 86.03 L 6.56 85.79 L 26.13 100.24 C 26.08 100.21 31.69 91.08 34.37 86.73 L 46.7 82.38 L 56.71 85.39 C 58.77 88.74 65.82 100.21 65.77 100.24 L 85.34 85.79 L 71.21 86.03 Z"/>
+    <path fill="#201C3F" fill-opacity=".25" d="M 79.98 109.89 C 79.98 111.44 65.08 112.69 46.7 112.69 C 28.32 112.69 13.42 111.44 13.42 109.89 C 13.42 108.34 28.32 107.09 46.7 107.09 C 65.08 107.09 79.98 108.34 79.98 109.89"/>
+  </svg>
 </section>
 </main>
 
