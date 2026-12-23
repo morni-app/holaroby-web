@@ -3,36 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roby</title>
+<title>Morni</title>
 <meta name="description" content="Me conecto a los programas que tu negocio ya usa.">
 
-<meta property="og:title" content="Roby">
+<meta property="og:title" content="Morni">
 <meta property="og:description" content="Me conecto a los programas que tu negocio ya usa.">
-<meta property="og:url" content="https://holaroby.com">
+<meta property="og:url" content="https://morni.mx">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://holaroby.com/og.png">
-<meta name="theme-color" content="#7B4FE0">
+<meta property="og:image" content="https://morni.mx/og.png">
+<meta name="theme-color" content="#7F7BB4">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/MomoTrustDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
+  @font-face{
+    font-family:'Momo Trust Display';src:url('/fonts/MomoTrustDisplay-Regular.woff2') format('woff2');
+    font-weight:400 800;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'Roboto';src:url('/fonts/Roboto-Regular.woff2') format('woff2');
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'Roboto';src:url('/fonts/Roboto-Medium.woff2') format('woff2');
+    font-weight:500;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:'Roboto';src:url('/fonts/Roboto-Bold.woff2') format('woff2');
+    font-weight:600 800;font-style:normal;font-display:swap;
+  }
+
   /* ---- Tokens — docs/DESIGN_SYSTEM.md sección 1, 2, 3, 4 ---- */
   :root{
-    --purple:      #7B4FE0;
-    --purple-dk:   #5B32B8;
-    --purple-lt:   #F4EFFE;
-    --lime:        #D6F84C;
+    --purple:      #7F7BB4;
+    --purple-dk:   #5F5A93;
+    --purple-lt:   #ECEBF6;
+    --yellow:      #F5E95A;
 
-    --ink:         #1B1726;
-    --body:        #3E3850;
-    --muted:       #7C7590;
+    --ink:         #121214;
+    --body:        #3A3745;
+    --muted:       #837F94;
 
-    --bg:          #FBFAFE;
+    --bg:          #F7F6F6;
     --surface:     #FFFFFF;
-    --line:        #E9E4F3;
+    --line:        #E7E5E8;
 
     --danger:      #C4453D;
     --danger-bg:   #FDF0EF;
@@ -51,7 +67,7 @@
   body{
     background:var(--bg);
     color:var(--body);
-    font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   img,svg{display:block;max-width:100%}
@@ -75,8 +91,8 @@
     transition:transform .15s ease, opacity .15s ease, background .15s ease;
   }
   .btn:active{transform:scale(.97)}
-  .btn-primario-lima{background:var(--lime);color:var(--ink)}
-  .btn-primario-lima:hover{opacity:.92}
+  .btn-primario-amarillo{background:var(--yellow);color:var(--ink)}
+  .btn-primario-amarillo:hover{opacity:.92}
   .btn-primario-morado{background:var(--purple);color:#fff}
   .btn-primario-morado:hover{background:var(--purple-dk)}
 
@@ -108,13 +124,14 @@
     position:relative;
     display:flex;align-items:center;
     gap:28px;
-    padding:24px 0;
+    width:100%;
+    padding:24px;
   }
   .topbar-brand{display:flex;align-items:center;gap:9px;flex-shrink:0;margin-right:auto}
-  .topbar-brand span{font-size:18px;font-weight:700}
+  .topbar-brand span{font-family:'Momo Trust Display','Roboto',sans-serif;font-size:18px;font-weight:400}
   .topbar-nav{display:none;align-items:center;gap:32px}
-  .topbar-nav a{font-size:14.5px;color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s;white-space:nowrap}
-  .topbar-nav a:hover{color:#fff}
+  .topbar-nav a{font-size:14.5px;color:#fff;text-decoration:none;white-space:nowrap}
+  .topbar-nav a:hover{text-decoration:underline;text-underline-offset:4px}
   @media (min-width:860px){
     .topbar-nav{display:flex}
   }
@@ -125,30 +142,32 @@
     display:flex;
     flex-direction:column;
     justify-content:center;
-    padding:40px 0 64px;
+    width:100%;
+    padding:40px 24px 64px;
   }
-  .hero-chispa-wrap{
+  .hero-isotipo-wrap{
     display:flex;justify-content:center;
     margin-bottom:8px;
   }
   .hero-texto{max-width:720px}
   .hero-texto h1{
+    font-family:'Momo Trust Display','Roboto',sans-serif;
     font-size:34px;
-    font-weight:700;
-    letter-spacing:-.035em;
+    font-weight:400;
+    letter-spacing:-.02em;
     line-height:1.08;
     margin-bottom:20px;
   }
-  .hero-texto h1 .lima{color:var(--lime)}
+  .hero-texto h1 .amarillo{color:var(--yellow)}
   .hero-texto p{
     font-size:17px;
     line-height:1.6;
-    color:rgba(255,255,255,.86);
+    color:#fff;
     max-width:520px;
     margin-bottom:32px;
   }
   .hero-ctas{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-  .hero-ctas .link-secundario{color:rgba(255,255,255,.9)}
+  .hero-ctas .link-secundario{color:#fff}
 
   @media (min-width:860px){
     .hero-contenido{
@@ -156,9 +175,9 @@
       align-items:center;
       justify-content:space-between;
       gap:40px;
-      padding:64px 0;
+      padding:64px 24px;
     }
-    .hero-chispa-wrap{
+    .hero-isotipo-wrap{
       margin-bottom:0;
       order:2;
       flex-shrink:0;
@@ -202,7 +221,7 @@
     align-self:flex-end;
     flex-direction:row-reverse;
   }
-  .msg-roby{
+  .msg-morni{
     align-self:flex-start;
   }
   .burbuja{
@@ -216,12 +235,12 @@
     color:var(--body);
     border-bottom-right-radius:4px;
   }
-  .msg-roby .burbuja{
-    background:var(--purple);
+  .msg-morni .burbuja{
+    background:var(--purple-dk); /* blanco sobre --purple no llega a 4.5:1 en texto chico */
     color:#fff;
     border-bottom-left-radius:4px;
   }
-  .msg-roby .chispa{flex-shrink:0;margin-bottom:4px}
+  .msg-morni .isotipo{flex-shrink:0;margin-bottom:4px}
 
   @media (min-width:640px){
     .msg{max-width:72%}
@@ -371,7 +390,7 @@
     padding:96px 0;
     text-align:center;
   }
-  .cierre-chispa{margin:0 auto 28px}
+  .cierre-isotipo{margin:0 auto 28px}
   .cierre h2{
     font-size:30px;font-weight:700;letter-spacing:-.02em;
     margin-bottom:14px;
@@ -425,38 +444,34 @@
   <div class="hero-circulo" aria-hidden="true"></div>
   <div class="wrap topbar">
     <div class="topbar-brand">
-      <!-- chispa 24px, lima, mood default -->
-      <svg viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Roby">
-        <path d="M48 4c3 22 18 38 44 44-26 6-41 22-44 44-3-22-18-38-44-44 26-6 41-22 44-44Z" fill="#D6F84C"/>
-        <circle cx="40" cy="46" r="3.6" fill="#1B1726"/>
-        <circle cx="56" cy="46" r="3.6" fill="#1B1726"/>
-        <path d="M43 56c2.6 2.4 6.8 2.4 9.4 0" stroke="#1B1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <!-- isotipo 24px, sonrisa en reposo (docs/DESIGN_SYSTEM.md sección 8) -->
+      <svg viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
+        <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
+        <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
       </svg>
-      <span>Roby</span>
+      <span>Morni</span>
     </div>
     <nav class="topbar-nav">
       <a href="#que-hago">Qué hago</a>
-      <a href="https://app.holaroby.com/login">Entrar</a>
+      <a href="https://app.morni.mx/login">Entrar</a>
     </nav>
-    <a href="https://app.holaroby.com/login" class="btn btn-primario-lima">Conocer a Roby</a>
+    <a href="https://app.morni.mx/login" class="btn btn-primario-amarillo">Conocer a Morni</a>
   </div>
 
   <div class="wrap hero-contenido">
-    <div class="hero-chispa-wrap">
-      <!-- chispa 150px desktop / 90px móvil, lima con cara morada, mood happy -->
-      <svg viewBox="0 0 96 96" width="90" height="90" class="hero-chispa" role="img" aria-label="Roby">
-        <path d="M48 4c3 22 18 38 44 44-26 6-41 22-44 44-3-22-18-38-44-44 26-6 41-22 44-44Z" fill="#D6F84C"/>
-        <path d="M36.4 47.5c1.8-3.2 5.8-3.2 7.6 0" stroke="#7B4FE0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M52.4 47.5c1.8-3.2 5.8-3.2 7.6 0" stroke="#7B4FE0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M41 55c3.4 4 10.6 4 14 0" stroke="#7B4FE0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <div class="hero-isotipo-wrap">
+      <!-- isotipo 96px, sonrisa abierta (mood happy) -->
+      <svg viewBox="0 0 96 96" width="96" height="96" class="hero-isotipo" role="img" aria-label="Morni">
+        <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
+        <path d="M36.5 55 C40 62 44.5 65 48.7 65 C52.9 65 57.4 62 60.9 55" stroke="#7F7BB4" stroke-width="3.2" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
 
     <div class="hero-texto">
-      <h1>Hola, soy <span class="lima">Roby</span>.</h1>
+      <h1>Hola, soy <span class="amarillo">Morni</span>.</h1>
       <p>Me conecto a los programas que tu negocio ya usa, entiendo tus números, y te aviso cuando algo necesita tu atención. Sin cambiar nada de lo que ya tienes.</p>
       <div class="hero-ctas">
-        <a href="https://app.holaroby.com/login" class="btn btn-primario-lima">Empezar</a>
+        <a href="https://app.morni.mx/login" class="btn btn-primario-amarillo">Empezar</a>
         <a href="#conversaciones" class="link-secundario">Ver cómo funciono</a>
       </div>
     </div>
@@ -474,12 +489,10 @@
       <div class="msg msg-usuario">
         <div class="burbuja">¿Cómo vamos este mes?</div>
       </div>
-      <div class="msg msg-roby">
-        <svg class="chispa" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Roby">
-          <path d="M48 4c3 22 18 38 44 44-26 6-41 22-44 44-3-22-18-38-44-44 26-6 41-22 44-44Z" fill="#D6F84C"/>
-          <circle cx="40" cy="46" r="3.6" fill="#1B1726"/>
-          <circle cx="56" cy="46" r="3.6" fill="#1B1726"/>
-          <path d="M43 56c2.6 2.4 6.8 2.4 9.4 0" stroke="#1B1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <div class="msg msg-morni">
+        <svg class="isotipo" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
+          <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
+          <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
         </svg>
         <div class="burbuja">Vas 8% arriba del mes pasado. Lo único pendiente: Grupo Lerma lleva 42 días sin pagarte $28,600.</div>
       </div>
@@ -487,12 +500,10 @@
       <div class="msg msg-usuario">
         <div class="burbuja">¿Quién falta hoy?</div>
       </div>
-      <div class="msg msg-roby">
-        <svg class="chispa" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Roby">
-          <path d="M48 4c3 22 18 38 44 44-26 6-41 22-44 44-3-22-18-38-44-44 26-6 41-22 44-44Z" fill="#D6F84C"/>
-          <circle cx="40" cy="46" r="3.6" fill="#1B1726"/>
-          <circle cx="56" cy="46" r="3.6" fill="#1B1726"/>
-          <path d="M43 56c2.6 2.4 6.8 2.4 9.4 0" stroke="#1B1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <div class="msg msg-morni">
+        <svg class="isotipo" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
+          <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
+          <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
         </svg>
         <div class="burbuja">Ana está de vacaciones hasta el 2, y Diego ya lleva tres retardos esta semana.</div>
       </div>
@@ -500,12 +511,10 @@
       <div class="msg msg-usuario">
         <div class="burbuja">Recuérdame el viernes revisar la nómina</div>
       </div>
-      <div class="msg msg-roby">
-        <svg class="chispa" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Roby">
-          <path d="M48 4c3 22 18 38 44 44-26 6-41 22-44 44-3-22-18-38-44-44 26-6 41-22 44-44Z" fill="#D6F84C"/>
-          <circle cx="40" cy="46" r="3.6" fill="#1B1726"/>
-          <circle cx="56" cy="46" r="3.6" fill="#1B1726"/>
-          <path d="M43 56c2.6 2.4 6.8 2.4 9.4 0" stroke="#1B1726" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <div class="msg msg-morni">
+        <svg class="isotipo" viewBox="0 0 96 96" width="24" height="24" role="img" aria-label="Morni">
+          <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
+          <path d="M48.66 62.74 C44.48 62.74 40.3 61.15 37.12 57.97 L39.71 55.38 C44.64 60.32 52.67 60.32 57.6 55.38 L60.19 57.97 C57.01 61.15 52.83 62.74 48.66 62.74 Z" fill="#7F7BB4"/>
         </svg>
         <div class="burbuja">Listo. Te aviso el viernes a las 9.</div>
       </div>
@@ -630,15 +639,13 @@
 <section class="cierre">
   <div class="wrap fade">
     <div style="display:flex;justify-content:center">
-      <svg viewBox="0 0 96 96" width="52" height="52" class="cierre-chispa" role="img" aria-label="Roby">
-        <path d="M48 4c3 22 18 38 44 44-26 6-41 22-44 44-3-22-18-38-44-44 26-6 41-22 44-44Z" fill="#D6F84C"/>
-        <path d="M36.4 47.5c1.8-3.2 5.8-3.2 7.6 0" stroke="#7B4FE0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M52.4 47.5c1.8-3.2 5.8-3.2 7.6 0" stroke="#7B4FE0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <path d="M41 55c3.4 4 10.6 4 14 0" stroke="#7B4FE0" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <svg viewBox="0 0 96 96" width="46" height="46" class="cierre-isotipo" role="img" aria-label="Morni">
+        <path d="M68.05 71.56 L81.96 68.63 L80.45 54.49 L89.98 43.94 L80.45 33.4 L81.96 19.26 L68.05 16.33 L60.97 4 L47.99 9.82 L35.01 4 L27.93 16.33 L14.02 19.26 L15.53 33.39 L6 43.94 L15.53 54.49 L14.02 68.63 L27.93 71.56 L31.14 77.15 L31.14 84.99 L21.73 91.98 L40.98 92.02 L40.98 81.21 L47.99 78.07 L55.85 81.59 L55.85 91.98 L76.67 91.98 L65.69 85.58 L65.69 75.67 Z" fill="#F5E95A"/>
+        <path d="M36.5 55 C40 62 44.5 65 48.7 65 C52.9 65 57.4 62 60.9 55" stroke="#7F7BB4" stroke-width="3.2" stroke-linecap="round" fill="none"/>
       </svg>
     </div>
     <h2 style="margin-bottom:32px">¿Nos conocemos?</h2>
-    <a href="https://app.holaroby.com/login" class="btn btn-primario-lima">Empezar</a>
+    <a href="https://app.morni.mx/login" class="btn btn-primario-amarillo">Empezar</a>
   </div>
 </section>
 
@@ -646,9 +653,9 @@
   <div class="wrap">
     <div class="footer-cols">
       <div class="footer-col">
-        <h4>Roby</h4>
+        <h4>Morni</h4>
         <a href="#que-hago">Qué hago</a>
-        <a href="mailto:hola@holaroby.com">Contacto</a>
+        <a href="mailto:hola@morni.mx">Contacto</a>
       </div>
       <div class="footer-col">
         <h4>Legal</h4>
@@ -657,10 +664,10 @@
       </div>
       <div class="footer-col">
         <h4>Contacto</h4>
-        <a href="mailto:hola@holaroby.com">hola@holaroby.com</a>
+        <a href="mailto:hola@morni.mx">hola@morni.mx</a>
       </div>
     </div>
-    <div class="footer-base">Roby · Monterrey, México · 2026</div>
+    <div class="footer-base">Morni · Monterrey, México · 2026</div>
   </div>
 </footer>
 
